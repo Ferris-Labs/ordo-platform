@@ -1,0 +1,49 @@
+# ordo-platform, local dev: the services every Ordo component shares.
+# Container names carry the ordo- prefix; consumers reach them by that name on the network "ordo-platform".
+# Secrets come from .env (gitignored): run scripts/init-env.sh once.
+name: ordo-platform
+
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.48
+    container_name: ordo-seaweedfs
+    hostname: ordo-seaweedfs
+    restart: unless-stopped
+    environment:
+      S3_SECRET_HRSH: ${S3_SECRET_HRSH}
+      S3_SECRET_DOCSTUDIO: ${S3_SECRET_DOCSTUDIO}
+      S3_STS_SIGNING_KEY: ${S3_STS_SIGNING_KEY}
+    entrypoint: ["/etc/ordo/start.sh"]
+    ports:
+      - "127.0.0.1:${ORDO_S3_PORT}:8333"
+    volumes:
+      - seaweedfs-data:/data
+      - ./seaweedfs/start.sh:/etc/ordo/start.sh:ro
+      - ./seaweedfs/iam.json.tmpl:/etc/ordo/iam.json.tmpl:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/status >/dev/null"]
+      interval: 5s
+      retries: 20
+
+  # Creates the buckets of all consumers. Idempotent.
+  seaweedfs-init:
+    image: chrislusf/seaweedfs:4.48
+    container_name: ordo-seaweedfs-init
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        until echo "s3.bucket.list" | weed shell -master=ordo-seaweedfs:9333 >/tmp/buckets 2>/dev/null; do sleep 2; done
+        for bucket in hrsh-fluss hr-documents hr-reports hr-interviews; do
+          grep -q "$$bucket" /tmp/buckets || echo "s3.bucket.create -name $$bucket" | weed shell -master=ordo-seaweedfs:9333
+        done
+
+networks:
+  default:
+    name: ordo-platform
+
+volumes:
+  seaweedfs-data:

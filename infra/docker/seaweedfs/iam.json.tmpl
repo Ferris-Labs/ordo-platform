@@ -1,0 +1,15 @@
+{
+  "sts": {"tokenDuration": "1h", "maxSessionLength": "12h", "issuer": "ordo", "signingKey": "@@S3_STS_SIGNING_KEY@@"},
+  "policy": {"defaultEffect": "Deny"},
+  "roles": [{
+    "roleName": "hrsh",
+    "roleArn": "arn:aws:iam::role/hrsh",
+    "description": "What Fluss clients (Flink jobs) of the HR Streamhouse may do with the temporary credentials Fluss hands them",
+    "trustPolicy": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::000000000000:user/hrsh"}, "Action": ["sts:AssumeRole"]}]},
+    "attachedPolicies": ["HrshFlussBucket"]
+  }],
+  "policies": [{
+    "name": "HrshFlussBucket",
+    "document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:*"], "Resource": ["arn:aws:s3:::hrsh-fluss", "arn:aws:s3:::hrsh-fluss/*"]}]}
+  }]
+}
