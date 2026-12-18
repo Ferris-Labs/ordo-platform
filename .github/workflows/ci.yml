@@ -14,11 +14,14 @@ jobs:
           fetch-depth: 0
       - name: No secrets in the repository
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 detect --source /repo --redact
+      - name: The realm file is valid JSON
+        run: python3 -m json.tool infra/docker/keycloak/ordo-realm.json > /dev/null
       - name: Version in .env.example matches VERSION
         run: grep -qx "ORDO_VERSION=$(cat VERSION)" infra/docker/.env.example
       - run: scripts/init-env.sh
-      - run: docker compose -f infra/docker/docker-compose.yml up -d --wait seaweedfs
-      - run: docker compose -f infra/docker/docker-compose.yml up seaweedfs-init
+      - run: docker compose -f infra/docker/docker-compose.yml up -d --wait seaweedfs keycloak
+      - run: docker compose -f infra/docker/docker-compose.yml up --exit-code-from seaweedfs-init seaweedfs-init
+      - run: docker compose -f infra/docker/docker-compose.yml up --exit-code-from keycloak-realm keycloak-realm
       - run: ORDO_E2E=1 python3 -m unittest discover -s test -v
       - if: failure()
         run: docker compose -f infra/docker/docker-compose.yml logs --tail 80
