@@ -336,7 +336,8 @@
         "realm-management": [
           "manage-users",
           "view-users",
-          "query-users"
+          "query-users",
+          "view-realm"
         ]
       }
     }
@@ -348,9 +349,26 @@
         "roles": [
           "manage-users",
           "view-users",
-          "query-users"
+          "query-users",
+          "view-realm"
         ]
       }
     ]
-  }
+  },
+  "roles": {
+    "realm": [
+      {
+        "name": "hrsh-operator",
+        "description": "May use the Streamhouse workbench, which reads every table. For operators, not for HR users."
+      }
+    ]
+  },
+  "scopeMappings": [
+    {
+      "client": "hrsh-workbench",
+      "roles": [
+        "hrsh-operator"
+      ]
+    }
+  ]
 }

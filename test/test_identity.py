@@ -121,9 +121,10 @@ class Identity(unittest.TestCase):
                               capture_output=True, text=True, timeout=120)
         self.assertEqual(done.stdout.split(), [REALM, "http://ordo-keycloak:8080/realms/ordo/protocol/openid-connect/certs", "True"], done.stderr)
 
-    def test_the_provisioning_service_manages_users_and_nothing_else(self):
+    def test_the_provisioning_service_manages_users_reads_roles_and_nothing_else(self):
         token = service_token("hrsh-provision")[1]["access_token"]
         self.assertEqual(call(ADMIN + "/users?max=1", token=token)[0], 200)
+        self.assertEqual(call(ADMIN + "/roles/hrsh-operator", token=token)[0], 200)
         self.assertEqual(call(ADMIN + "/clients", token=token)[0], 403)
         self.assertIn(call(ADMIN + "/users?max=1", token=service_token("hrsh-sync")[1]["access_token"])[0], (401, 403))
 

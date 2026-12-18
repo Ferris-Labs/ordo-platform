@@ -69,7 +69,7 @@ The realm is code: `infra/docker/keycloak/ordo-realm.json`. The container `ordo-
 | `hrsh-workbench` | Operators, in the Streamhouse workbench | Browser login with PKCE and a secret |
 | `docstudio-sync`, `hrsh-sync` | The two replication services | As themselves, with a secret |
 | `hrsh-agent-ticket-triage` | The triage agent (one client per agent) | As itself, with a secret |
-| `hrsh-provision` | The Streamhouse step that loads the users of its model company | As itself, with a secret. May manage users, nothing else. |
+| `hrsh-provision` | The Streamhouse step that loads the users of its model company | As itself, with a secret. May manage users and read the realm's roles, nothing else. |
 | `docstudio-api`, `hrsh-mcp` | Nobody: they are the audiences of tokens | - |
 
 What every access token carries (client scope `ordo`):
@@ -85,7 +85,7 @@ What every access token carries (client scope `ordo`):
 A consumer checks a token with the keys at `http://ordo-keycloak:8080/realms/ordo/protocol/openid-connect/certs` and compares `iss` and `aud`.
 
 - **Users** are not in the file and not in this repo. They come from a client's directory (attached in Keycloak as an identity provider) or, for the demo, from the consumer that holds the model company.
-- **Roles** are not in the file yet. They follow the HR roles of the model and come with the access rules.
+- **Roles**: one so far, `hrsh-operator`, for the people who may use the Streamhouse workbench. The HR roles are not in the file yet; they follow the model and come with the access rules. A role reaches a token only through a scope mapping in the file, because no client has the full scope.
 - **Passwords cannot be sent to the token endpoint**: no client allows the password grant. People log in on Keycloak's page.
 - **Secrets**: one per client in `infra/docker/.env` (`KC_SECRET_<CLIENT>`). A consumer copies only its own. After an upgrade run `scripts/init-env.sh` again: it adds the entries a new version needs and keeps the rest.
 - **Dev limits**: Keycloak runs in dev mode on its own file database and plain http. In the cluster it runs on Postgres behind TLS. Safari does not send Keycloak's cookies to `http://localhost`; use Chrome or Firefox for the dev login.
