@@ -1,13 +1,13 @@
 # ordo-platform
 
-The services that every Ordo component shares: object storage today, identity and access decisions next. They live here, in a project of their own, so that each component can run with the platform alone. A client can run the HR workspace without the Streamhouse, or both, on the same platform.
+The services that every Ordo component shares: object storage and identity today, access decisions next. They live here, in a project of their own, so that each component can run with the platform alone. A client can run the HR workspace without the Streamhouse, or both, on the same platform.
 
 ## What is in it
 
 | Service | State | What it is for |
 |---|---|---|
 | SeaweedFS (`ordo-seaweedfs`) | running | The one object store. One identity per consumer, each limited to its own buckets. |
-| Keycloak, realm `ordo` | planned | The one identity provider for people, services and agents. A client's own single sign-on or directory is attached here. |
+| Keycloak (`ordo-keycloak`), realm `ordo` | running | The one identity provider for people, services and agents. A client's own single sign-on or directory is attached here. |
 | Open Policy Agent | planned | The one place that decides access. The service runs here; each component brings its own rules and data. |
 
 ## How the repos depend on each other
@@ -29,8 +29,8 @@ The services that every Ordo component shares: object storage today, identity an
 
 | Repo | What it is | Depends on this repo for | This repo depends on it for |
 |---|---|---|---|
-| `hr-streamhouse` | The HR Streamhouse: Apache Fluss, Flink and a Paimon lake, with HR master data, events and agents | Object storage: bucket `hrsh-fluss`, identity `hrsh`, and the role that issues temporary credentials to its Flink jobs. Later login and access decisions. | Nothing |
-| DocStudio (product OrdoPeople) | The one user interface: documents, cases, review, chat | Object storage: buckets `hr-documents`, `hr-reports`, `hr-interviews`, identity `docstudio`. Later login and access decisions. | Nothing |
+| `hr-streamhouse` | The HR Streamhouse: Apache Fluss, Flink and a Paimon lake, with HR master data, events and agents | Object storage: bucket `hrsh-fluss`, identity `hrsh`, and the role that issues temporary credentials to its Flink jobs. Identity: the clients `hrsh-workbench`, `hrsh-mcp`, `hrsh-sync`, `hrsh-agent-ticket-triage`, `hrsh-provision`. Later access decisions. | Nothing |
+| DocStudio (product OrdoPeople) | The one user interface: documents, cases, review, chat | Object storage: buckets `hr-documents`, `hr-reports`, `hr-interviews`, identity `docstudio`. Identity: the clients `docstudio-frontend`, `docstudio-api`, `docstudio-sync`. Later access decisions. | Nothing |
 | `lean-hr-iks` (product OrdoProof) | Formal HR rules and controls | Later login and access decisions | Nothing |
 | `hr-semantic-model` | The shared HR model (OWL and SHACL): Noventis as the default blueprint, clients as deltas | Nothing | Nothing. The roles in the realm will follow the model's HR roles. |
 | Noventis data and documents | The synthetic model company all components are populated with. Not a repo and not in this one. | Nothing | Nothing. This repo holds no HR data at all. |
@@ -54,10 +54,43 @@ ORDO_E2E=1 python3 -m unittest discover -s ../../test -v
 |---|---|
 | SeaweedFS S3, from this machine | http://localhost:29333 |
 | SeaweedFS S3, from a consumer's container | http://ordo-seaweedfs:8333 on the Docker network `ordo-platform` |
+| Keycloak, from this machine (login pages, admin console with the user `admin`) | http://localhost:29080 |
+| Keycloak, from a consumer's container | http://ordo-keycloak:8080 on the Docker network `ordo-platform` |
 
 A consumer joins the network `ordo-platform` as an external network in its own compose file, and reads its secret from `infra/docker/.env` of this repo (`S3_SECRET_<CONSUMER>`). Its access key is its name.
 
-Stop with `docker compose down`. Add `-v` only to delete all stored objects of all consumers.
+## Identity: the realm `ordo`
+
+The realm is code: `infra/docker/keycloak/ordo-realm.json`. The container `ordo-keycloak-realm` applies it on every start, so a change to the file reaches a running realm with `docker compose up -d`. Settings made by hand in the admin console are overwritten for everything the file names.
+
+| Client | Who logs in | How |
+|---|---|---|
+| `docstudio-frontend` | People, in DocStudio | Browser login with PKCE, no secret |
+| `hrsh-workbench` | Operators, in the Streamhouse workbench | Browser login with PKCE and a secret |
+| `docstudio-sync`, `hrsh-sync` | The two replication services | As themselves, with a secret |
+| `hrsh-agent-ticket-triage` | The triage agent (one client per agent) | As itself, with a secret |
+| `hrsh-provision` | The Streamhouse step that loads the users of its model company | As itself, with a secret. May manage users and read the realm's roles, nothing else. |
+| `docstudio-api`, `hrsh-mcp` | Nobody: they are the audiences of tokens | - |
+
+What every access token carries (client scope `ordo`):
+
+| Claim | Content |
+|---|---|
+| `principal` | For a person the principal id (user attribute `principal_id`). For a service `service:<client>`, for an agent `agent:<name>`. |
+| `person_key` | The person the user is, where the user is a person |
+| `legal_entities` | List of legal entity keys the user works for; `*` alone means all |
+| `aud` | `hrsh-mcp` and `docstudio-api` |
+| `iss` | `http://localhost:29080/realms/ordo` (`ORDO_KEYCLOAK_URL` plus `/realms/ordo`), also when a container asked at `http://ordo-keycloak:8080` |
+
+A consumer checks a token with the keys at `http://ordo-keycloak:8080/realms/ordo/protocol/openid-connect/certs` and compares `iss` and `aud`.
+
+- **Users** are not in the file and not in this repo. They come from a client's directory (attached in Keycloak as an identity provider) or, for the demo, from the consumer that holds the model company.
+- **Roles**: one so far, `hrsh-operator`, for the people who may use the Streamhouse workbench. The HR roles are not in the file yet; they follow the model and come with the access rules. A role reaches a token only through a scope mapping in the file, because no client has the full scope.
+- **Passwords cannot be sent to the token endpoint**: no client allows the password grant. People log in on Keycloak's page.
+- **Secrets**: one per client in `infra/docker/.env` (`KC_SECRET_<CLIENT>`). A consumer copies only its own. After an upgrade run `scripts/init-env.sh` again: it adds the entries a new version needs and keeps the rest.
+- **Dev limits**: Keycloak runs in dev mode on its own file database and plain http. In the cluster it runs on Postgres behind TLS. Safari does not send Keycloak's cookies to `http://localhost`; use Chrome or Firefox for the dev login.
+
+Stop with `docker compose down`. Add `-v` only to delete all stored objects of all consumers and all users of the realm.
 
 ## Consumers of the object store
 
@@ -76,6 +109,6 @@ The same rules as in the other repos: `MAJOR.MINOR.PATCH` in `VERSION`, released
 
 ## Not here yet
 
-- Keycloak and Open Policy Agent.
+- Open Policy Agent, and the roles of the realm.
 - Kubernetes manifests. The dev setup is Docker Compose only.
 - Public access to any bucket: there is none, by design. Files are handed out by signed links.

@@ -41,9 +41,60 @@ services:
           grep -q "$$bucket" /tmp/buckets || echo "s3.bucket.create -name $$bucket" | weed shell -master=ordo-seaweedfs:9333
         done
 
+  # Identity provider. Dev mode with its own file database; the cluster runs it on Postgres.
+  # Tokens always name the issuer ${ORDO_KEYCLOAK_URL}/realms/ordo; containers reach the same realm at http://ordo-keycloak:8080.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    container_name: ordo-keycloak
+    hostname: ordo-keycloak
+    restart: unless-stopped
+    command: ["start-dev"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_HOSTNAME: ${ORDO_KEYCLOAK_URL}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:${ORDO_KEYCLOAK_PORT}:8080"
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      retries: 40
+
+  # Applies the realm "ordo" from keycloak/ordo-realm.json on every start: the file is the truth for
+  # realm settings, clients and scopes. Users are not in it; they come from a directory or a consumer.
+  keycloak-realm:
+    image: adorsys/keycloak-config-cli:6.6.0-26.8.1
+    container_name: ordo-keycloak-realm
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    environment:
+      KEYCLOAK_URL: http://ordo-keycloak:8080
+      KEYCLOAK_USER: admin
+      KEYCLOAK_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      IMPORT_FILES_LOCATIONS: /config/ordo-realm.json
+      IMPORT_VARSUBSTITUTION_ENABLED: "true"
+      # roles, scopes and identity providers added by hand or by a consumer are kept
+      IMPORT_MANAGED_ROLE: no-delete
+      IMPORT_MANAGED_CLIENT_SCOPE: no-delete
+      IMPORT_MANAGED_IDENTITY_PROVIDER: no-delete
+      KC_SECRET_HRSH_WORKBENCH: ${KC_SECRET_HRSH_WORKBENCH}
+      KC_SECRET_HRSH_SYNC: ${KC_SECRET_HRSH_SYNC}
+      KC_SECRET_HRSH_AGENT_TICKET_TRIAGE: ${KC_SECRET_HRSH_AGENT_TICKET_TRIAGE}
+      KC_SECRET_HRSH_PROVISION: ${KC_SECRET_HRSH_PROVISION}
+      KC_SECRET_DOCSTUDIO_SYNC: ${KC_SECRET_DOCSTUDIO_SYNC}
+    volumes:
+      - ./keycloak/ordo-realm.json:/config/ordo-realm.json:ro
+
 networks:
   default:
     name: ordo-platform
 
 volumes:
   seaweedfs-data:
+  keycloak-data:
