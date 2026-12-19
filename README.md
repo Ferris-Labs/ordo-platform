@@ -77,7 +77,7 @@ ORDO_E2E=1 python3 -m unittest discover -s ../../test -v
 |---|---|
 | SeaweedFS S3, from this machine | http://localhost:29333 |
 | SeaweedFS S3, from a consumer's container | http://ordo-seaweedfs:8333 on the Docker network `ordo-platform` |
-| Keycloak, from this machine (login pages, admin console with the user `admin`) | http://localhost:29080 |
+| Keycloak, from this machine (login pages, admin console with the user `admin`; the dev default password is `Admin123@`, `KEYCLOAK_ADMIN_PASSWORD` in `.env`) | http://localhost:29080 |
 | Keycloak, from a consumer's container | http://ordo-keycloak:8080 on the Docker network `ordo-platform` |
 | Policy service, from this machine | http://localhost:29181 |
 | Policy service, from a consumer's container | http://ordo-opa:8181 on the Docker network `ordo-platform` |
