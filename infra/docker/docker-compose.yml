@@ -38,7 +38,7 @@ services:
       - -c
       - |
         until echo "s3.bucket.list" | weed shell -master=ordo-seaweedfs:9333 >/tmp/buckets 2>/dev/null; do sleep 2; done
-        for bucket in hrsh-fluss hr-documents hr-reports hr-interviews ordo-policy; do
+        for bucket in hrsh-fluss hr-documents hr-reports hr-interviews hr-email-inbox hr-email-archive ordo-policy; do
           grep -q "$$bucket" /tmp/buckets || echo "s3.bucket.create -name $$bucket" | weed shell -master=ordo-seaweedfs:9333
         done
 

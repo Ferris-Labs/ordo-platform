@@ -8,7 +8,7 @@ import subprocess
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BUCKETS = {"hrsh": ["hrsh-fluss"], "docstudio": ["hr-documents", "hr-reports", "hr-interviews"]}
+BUCKETS = {"hrsh": ["hrsh-fluss"], "docstudio": ["hr-documents", "hr-reports", "hr-interviews", "hr-email-inbox", "hr-email-archive"]}
 
 
 def env_file():

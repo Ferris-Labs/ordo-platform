@@ -30,7 +30,7 @@ The services that every Ordo component shares: object storage and identity today
 | Repo | What it is | Depends on this repo for | This repo depends on it for |
 |---|---|---|---|
 | `hr-streamhouse` | The HR Streamhouse: Apache Fluss, Flink and a Paimon lake, with HR master data, events and agents | Object storage: bucket `hrsh-fluss`, identity `hrsh`, and the role that issues temporary credentials to its Flink jobs. Identity: the clients `hrsh-workbench`, `hrsh-mcp`, `hrsh-sync`, `hrsh-agent-ticket-triage`, `hrsh-provision`. Later access decisions. | Nothing |
-| DocStudio (product OrdoPeople) | The one user interface: documents, cases, review, chat | Object storage: buckets `hr-documents`, `hr-reports`, `hr-interviews`, identity `docstudio`. Identity: the clients `docstudio-frontend`, `docstudio-api`, `docstudio-sync`. Later access decisions. | Nothing |
+| DocStudio (product OrdoPeople) | The one user interface: documents, cases, review, chat | Object storage: buckets `hr-documents`, `hr-reports`, `hr-interviews`, `hr-email-inbox`, `hr-email-archive`, identity `docstudio`. Identity: the clients `docstudio-frontend`, `docstudio-api`, `docstudio-sync`. Later access decisions. | Nothing |
 | `lean-hr-iks` (product OrdoProof) | Formal HR rules and controls | Later login and access decisions | Nothing |
 | `hr-semantic-model` | The shared HR model (OWL and SHACL): Noventis as the default blueprint, clients as deltas | Nothing | Nothing. The HR data roles in the realm follow the HR roles the access rules use. |
 | Noventis data and documents | The synthetic model company all components are populated with. Not a repo and not in this one. | Nothing | Nothing. This repo holds no HR data at all. |
@@ -130,7 +130,7 @@ Stop with `docker compose down`. Add `-v` only to delete all stored objects of a
 | Consumer | Access key | Buckets | Temporary credentials |
 |---|---|---|---|
 | HR Streamhouse | `hrsh` | `hrsh-fluss` | Role `hrsh`, only for the identity `hrsh`, limited to its bucket |
-| DocStudio | `docstudio` | `hr-documents`, `hr-reports`, `hr-interviews` | none |
+| DocStudio | `docstudio` | `hr-documents`, `hr-reports`, `hr-interviews`, `hr-email-inbox`, `hr-email-archive` | none |
 
 Tested (`test/test_object_store.py`): each consumer reads and writes its own buckets, is refused on every other bucket, cannot create buckets, and only `hrsh` can take the role `hrsh`.
 

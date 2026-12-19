@@ -9,7 +9,7 @@ cat > /tmp/s3.json <<JSON
   {"name": "hrsh", "credentials": [{"accessKey": "hrsh", "secretKey": "$S3_SECRET_HRSH"}],
    "actions": [$(own hrsh-fluss)$(publish hrsh)]},
   {"name": "docstudio", "credentials": [{"accessKey": "docstudio", "secretKey": "$S3_SECRET_DOCSTUDIO"}],
-   "actions": [$(own hr-documents hr-reports hr-interviews)$(publish docstudio)]},
+   "actions": [$(own hr-documents hr-reports hr-interviews hr-email-inbox hr-email-archive)$(publish docstudio)]},
   {"name": "opa", "credentials": [{"accessKey": "opa", "secretKey": "$S3_SECRET_OPA"}],
    "actions": ["Read:ordo-policy","List:ordo-policy"]}
 ]}
