@@ -41,6 +41,20 @@ Rules that follow from this:
 - A consumer never holds another consumer's key, and never a root key.
 - The contract between `hr-streamhouse` and DocStudio (who is master of which data, events, replication) is kept in `hr-streamhouse` under `docs/integration/`, not here.
 
+## Access decisions: decided, not built
+
+Decided on 2026-12-19. Today OPA still runs in `hr-streamhouse` (`hrsh-opa`).
+
+| Point | Rule |
+|---|---|
+| Service | One OPA here (`ordo-opa`, dev port 29181). Its own rules are only the token check and the masking of tokens in its decision log. |
+| Delivery | Each component publishes a bundle, its rules plus its policy data, to its own prefix in one policy bucket of the object store. OPA reads the bundles it is configured for and polls for new ones. |
+| No connection back | This repo never connects to a component. |
+| Separation | One package root per component: `hrsh` (`hr-streamhouse`), `docstudio` (DocStudio), `iks` (`lean-hr-iks`). A component's storage identity writes its own prefix only, and OPA refuses a bundle that reaches into another root. |
+| Callers | Every component asks this OPA. No answer means no. |
+
+The full text is in `hr-streamhouse`, `docs/integration/docstudio.md`, section 8a.
+
 ## Run locally
 
 ```shell
