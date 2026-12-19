@@ -8,7 +8,7 @@ The services that every Ordo component shares: object storage and identity today
 |---|---|---|
 | SeaweedFS (`ordo-seaweedfs`) | running | The one object store. One identity per consumer, each limited to its own buckets. |
 | Keycloak (`ordo-keycloak`), realm `ordo` | running | The one identity provider for people, services and agents. A client's own single sign-on or directory is attached here. |
-| Open Policy Agent | planned | The one place that decides access. The service runs here; each component brings its own rules and data. |
+| Open Policy Agent (`ordo-opa`) | running | The one place that decides access. The service runs here; each component brings its own rules and data as a bundle. |
 
 ## How the repos depend on each other
 
@@ -41,19 +41,28 @@ Rules that follow from this:
 - A consumer never holds another consumer's key, and never a root key.
 - The contract between `hr-streamhouse` and DocStudio (who is master of which data, events, replication) is kept in `hr-streamhouse` under `docs/integration/`, not here.
 
-## Access decisions: decided, not built
+## Access decisions
 
-Decided on 2026-12-19. Today OPA still runs in `hr-streamhouse` (`hrsh-opa`).
+Decided on 2026-12-19, running here since 0.3.0.
 
 | Point | Rule |
 |---|---|
 | Service | One OPA here (`ordo-opa`, dev port 29181). Its own rules are only the token check and the masking of tokens in its decision log. |
 | Delivery | Each component publishes a bundle, its rules plus its policy data, to its own prefix in one policy bucket of the object store. OPA reads the bundles it is configured for and polls for new ones. |
+| Where a bundle goes | Bucket `ordo-policy`, object `<root>/bundle.tar.gz` (`hrsh/`, `docstudio/`, `iks/`). The bundle's `.manifest` names its root: `{"roots": ["hrsh"]}`. A new upload decides within 20 seconds. |
+| Token check | `data.ordo.token.claims[<audience>]` holds the verified claims of `input.token`, once per audience the token names. A component reads its own, for example `data.ordo.token.claims["hrsh-mcp"]`. No valid token: nothing is defined. |
+| Asking | `POST http://ordo-opa:8181/v1/data/<root>/...` with `{"input": {...}}`. The decision paths belong to the component. |
 | No connection back | This repo never connects to a component. |
-| Separation | One package root per component: `hrsh` (`hr-streamhouse`), `docstudio` (DocStudio), `iks` (`lean-hr-iks`). A component's storage identity writes its own prefix only, and OPA refuses a bundle that reaches into another root. |
+| Separation | One package root per component: `hrsh` (`hr-streamhouse`), `docstudio` (DocStudio), `iks` (`lean-hr-iks`). A component's storage identity writes its own prefix only, and the policy service's identity (`opa`) only reads. OPA refuses a bundle whose root overlaps one that is already loaded. |
 | Callers | Every component asks this OPA. No answer means no. |
 
 The full text is in `hr-streamhouse`, `docs/integration/docstudio.md`, section 8a.
+
+Limits today:
+- `lean-hr-iks` has no storage identity yet, so nothing can publish to `iks/`. It gets one when it has rules.
+- A bundle that is not published yet shows as "Bundle load failed: Not Found" in the log of `ordo-opa` at every poll. That is expected.
+- Bundles are not signed. The storage identity is what keeps a component out of another's rules.
+- OPA's own API has no login. It is reachable on the platform network and on 127.0.0.1 only.
 
 ## Run locally
 
@@ -70,6 +79,8 @@ ORDO_E2E=1 python3 -m unittest discover -s ../../test -v
 | SeaweedFS S3, from a consumer's container | http://ordo-seaweedfs:8333 on the Docker network `ordo-platform` |
 | Keycloak, from this machine (login pages, admin console with the user `admin`) | http://localhost:29080 |
 | Keycloak, from a consumer's container | http://ordo-keycloak:8080 on the Docker network `ordo-platform` |
+| Policy service, from this machine | http://localhost:29181 |
+| Policy service, from a consumer's container | http://ordo-opa:8181 on the Docker network `ordo-platform` |
 
 A consumer joins the network `ordo-platform` as an external network in its own compose file, and reads its secret from `infra/docker/.env` of this repo (`S3_SECRET_<CONSUMER>`). Its access key is its name.
 
@@ -123,6 +134,6 @@ The same rules as in the other repos: `MAJOR.MINOR.PATCH` in `VERSION`, released
 
 ## Not here yet
 
-- Open Policy Agent, and the roles of the realm.
+- The roles of the realm.
 - Kubernetes manifests. The dev setup is Docker Compose only.
 - Public access to any bucket: there is none, by design. Files are handed out by signed links.

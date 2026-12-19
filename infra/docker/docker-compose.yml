@@ -12,6 +12,7 @@ services:
     environment:
       S3_SECRET_HRSH: ${S3_SECRET_HRSH}
       S3_SECRET_DOCSTUDIO: ${S3_SECRET_DOCSTUDIO}
+      S3_SECRET_OPA: ${S3_SECRET_OPA}
       S3_STS_SIGNING_KEY: ${S3_STS_SIGNING_KEY}
     entrypoint: ["/etc/ordo/start.sh"]
     ports:
@@ -37,7 +38,7 @@ services:
       - -c
       - |
         until echo "s3.bucket.list" | weed shell -master=ordo-seaweedfs:9333 >/tmp/buckets 2>/dev/null; do sleep 2; done
-        for bucket in hrsh-fluss hr-documents hr-reports hr-interviews; do
+        for bucket in hrsh-fluss hr-documents hr-reports hr-interviews ordo-policy; do
           grep -q "$$bucket" /tmp/buckets || echo "s3.bucket.create -name $$bucket" | weed shell -master=ordo-seaweedfs:9333
         done
 
@@ -90,6 +91,30 @@ services:
       KC_SECRET_DOCSTUDIO_SYNC: ${KC_SECRET_DOCSTUDIO_SYNC}
     volumes:
       - ./keycloak/ordo-realm.json:/config/ordo-realm.json:ro
+
+  # The one place that decides access (default: no answer means no). Its own rules are the token check and the
+  # masking of tokens in its decision log (policy/). Each component publishes its rules and policy data as a
+  # bundle to its prefix in the bucket ordo-policy; opa/config.yaml names the bundles.
+  opa:
+    image: openpolicyagent/opa:1.23.3
+    container_name: ordo-opa
+    hostname: ordo-opa
+    restart: unless-stopped
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    environment:
+      ORDO_JWKS_URL: http://ordo-keycloak:8080/realms/ordo/protocol/openid-connect/certs
+      ORDO_ISSUER: ${ORDO_KEYCLOAK_URL}/realms/ordo
+      AWS_ACCESS_KEY_ID: opa
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_OPA}
+      AWS_REGION: us-east-1
+    command: ["run", "--server", "--addr", ":8181", "--config-file", "/etc/ordo/opa.yaml", "/policy"]
+    ports:
+      - "127.0.0.1:${ORDO_OPA_PORT}:8181"
+    volumes:
+      - ./opa/config.yaml:/etc/ordo/opa.yaml:ro
+      - ../../policy:/policy:ro
 
 networks:
   default:

@@ -16,10 +16,12 @@ jobs:
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 detect --source /repo --redact
       - name: The realm file is valid JSON
         run: python3 -m json.tool infra/docker/keycloak/ordo-realm.json > /dev/null
+      - name: The platform's own access rules pass their tests
+        run: docker run --rm -v "$PWD/policy:/policy:ro" openpolicyagent/opa:1.23.3 test /policy
       - name: Version in .env.example matches VERSION
         run: grep -qx "ORDO_VERSION=$(cat VERSION)" infra/docker/.env.example
       - run: scripts/init-env.sh
-      - run: docker compose -f infra/docker/docker-compose.yml up -d --wait seaweedfs keycloak
+      - run: docker compose -f infra/docker/docker-compose.yml up -d --wait seaweedfs keycloak opa
       - run: docker compose -f infra/docker/docker-compose.yml up --exit-code-from seaweedfs-init seaweedfs-init
       - run: docker compose -f infra/docker/docker-compose.yml up --exit-code-from keycloak-realm keycloak-realm
       - run: ORDO_E2E=1 python3 -m unittest discover -s test -v

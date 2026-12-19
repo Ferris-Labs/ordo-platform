@@ -1,0 +1,22 @@
+# The policy service reads one bundle per component from the policy bucket and asks again every 10 to 20 seconds.
+# A bundle that is not there yet is retried; the other bundles decide meanwhile.
+# Storage credentials come from the environment: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION.
+services:
+  store:
+    url: http://ordo-seaweedfs:8333/ordo-policy
+    credentials:
+      s3_signing:
+        environment_credentials: {}
+bundles:
+  hrsh: &bundle
+    service: store
+    resource: hrsh/bundle.tar.gz
+    polling: {min_delay_seconds: 10, max_delay_seconds: 20}
+  docstudio:
+    <<: *bundle
+    resource: docstudio/bundle.tar.gz
+  iks:
+    <<: *bundle
+    resource: iks/bundle.tar.gz
+decision_logs:
+  console: true
