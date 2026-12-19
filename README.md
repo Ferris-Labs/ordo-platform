@@ -32,7 +32,7 @@ The services that every Ordo component shares: object storage and identity today
 | `hr-streamhouse` | The HR Streamhouse: Apache Fluss, Flink and a Paimon lake, with HR master data, events and agents | Object storage: bucket `hrsh-fluss`, identity `hrsh`, and the role that issues temporary credentials to its Flink jobs. Identity: the clients `hrsh-workbench`, `hrsh-mcp`, `hrsh-sync`, `hrsh-agent-ticket-triage`, `hrsh-provision`. Later access decisions. | Nothing |
 | DocStudio (product OrdoPeople) | The one user interface: documents, cases, review, chat | Object storage: buckets `hr-documents`, `hr-reports`, `hr-interviews`, identity `docstudio`. Identity: the clients `docstudio-frontend`, `docstudio-api`, `docstudio-sync`. Later access decisions. | Nothing |
 | `lean-hr-iks` (product OrdoProof) | Formal HR rules and controls | Later login and access decisions | Nothing |
-| `hr-semantic-model` | The shared HR model (OWL and SHACL): Noventis as the default blueprint, clients as deltas | Nothing | Nothing. The roles in the realm will follow the model's HR roles. |
+| `hr-semantic-model` | The shared HR model (OWL and SHACL): Noventis as the default blueprint, clients as deltas | Nothing | Nothing. The HR data roles in the realm follow the HR roles the access rules use. |
 | Noventis data and documents | The synthetic model company all components are populated with. Not a repo and not in this one. | Nothing | Nothing. This repo holds no HR data at all. |
 
 Rules that follow from this:
@@ -110,7 +110,15 @@ What every access token carries (client scope `ordo`):
 A consumer checks a token with the keys at `http://ordo-keycloak:8080/realms/ordo/protocol/openid-connect/certs` and compares `iss` and `aud`.
 
 - **Users** are not in the file and not in this repo. They come from a client's directory (attached in Keycloak as an identity provider) or, for the demo, from the consumer that holds the model company.
-- **Roles**: one so far, `hrsh-operator`, for the people who may use the Streamhouse workbench. The HR roles are not in the file yet; they follow the model and come with the access rules. A role reaches a token only through a scope mapping in the file, because no client has the full scope.
+- **Roles**: two kinds, kept apart, in the claim `realm_access.roles`. A role reaches a token only through a scope mapping in the file, because no client has the full scope.
+
+| Kind | Roles | Decides | In tokens of |
+|---|---|---|---|
+| HR data access | `hrdata-employee`, `hrdata-line-manager`, `hrdata-hrbp`, `hrdata-administration`, `hrdata-payroll`, `hrdata-time` | Which kind of HR data a person may reach. Which persons it covers is decided by the policy service. | `docstudio-frontend`, `hrsh-workbench` |
+| App functions | `admin`, `hr_manager`, `auditor`, `agent` | Which screens and actions DocStudio offers. Nothing about HR data. | `docstudio-frontend` |
+| Operator | `hrsh-operator` | Who may use the Streamhouse workbench. | `hrsh-workbench` |
+
+The file defines the roles; who holds one comes from a directory or a consumer (the Streamhouse's `hrsh-realm-users` for the demo company). Services and agents hold none.
 - **Passwords cannot be sent to the token endpoint**: no client allows the password grant. People log in on Keycloak's page.
 - **Secrets**: one per client in `infra/docker/.env` (`KC_SECRET_<CLIENT>`). A consumer copies only its own. After an upgrade run `scripts/init-env.sh` again: it adds the entries a new version needs and keeps the rest.
 - **Dev limits**: Keycloak runs in dev mode on its own file database and plain http. In the cluster it runs on Postgres behind TLS. Safari does not send Keycloak's cookies to `http://localhost`; use Chrome or Firefox for the dev login.
@@ -134,6 +142,5 @@ The same rules as in the other repos: `MAJOR.MINOR.PATCH` in `VERSION`, released
 
 ## Not here yet
 
-- The roles of the realm.
 - Kubernetes manifests. The dev setup is Docker Compose only.
 - Public access to any bucket: there is none, by design. Files are handed out by signed links.

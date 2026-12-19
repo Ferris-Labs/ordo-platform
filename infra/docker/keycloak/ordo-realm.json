@@ -360,6 +360,46 @@
       {
         "name": "hrsh-operator",
         "description": "May use the Streamhouse workbench, which reads every table. For operators, not for HR users."
+      },
+      {
+        "name": "hrdata-employee",
+        "description": "HR data access role. Own HR data: master data, payslip, time data. Which persons it covers is decided by the policy service."
+      },
+      {
+        "name": "hrdata-line-manager",
+        "description": "HR data access role. Team time and team leave of direct reports. Which persons it covers is decided by the policy service."
+      },
+      {
+        "name": "hrdata-hrbp",
+        "description": "HR data access role. Cases, contract drafts and master data of the people assigned as HR business partner. Which persons it covers is decided by the policy service."
+      },
+      {
+        "name": "hrdata-administration",
+        "description": "HR data access role. Cases, master data, contract drafts and personnel file of the people assigned for personnel administration. Which persons it covers is decided by the policy service."
+      },
+      {
+        "name": "hrdata-payroll",
+        "description": "HR data access role. Payroll data of the people assigned for payroll. Which persons it covers is decided by the policy service."
+      },
+      {
+        "name": "hrdata-time",
+        "description": "HR data access role. Time and attendance data of the people assigned for time management. Which persons it covers is decided by the policy service."
+      },
+      {
+        "name": "admin",
+        "description": "App role. DocStudio: administration screens and settings. Says nothing about HR data access."
+      },
+      {
+        "name": "hr_manager",
+        "description": "App role. DocStudio: the HR working screens. Says nothing about HR data access."
+      },
+      {
+        "name": "auditor",
+        "description": "App role. DocStudio: read-only review screens. Says nothing about HR data access."
+      },
+      {
+        "name": "agent",
+        "description": "App role. DocStudio: screens and actions for an agent's account. Says nothing about HR data access."
       }
     ]
   },
@@ -367,7 +407,28 @@
     {
       "client": "hrsh-workbench",
       "roles": [
-        "hrsh-operator"
+        "hrsh-operator",
+        "hrdata-employee",
+        "hrdata-line-manager",
+        "hrdata-hrbp",
+        "hrdata-administration",
+        "hrdata-payroll",
+        "hrdata-time"
+      ]
+    },
+    {
+      "client": "docstudio-frontend",
+      "roles": [
+        "hrdata-employee",
+        "hrdata-line-manager",
+        "hrdata-hrbp",
+        "hrdata-administration",
+        "hrdata-payroll",
+        "hrdata-time",
+        "admin",
+        "hr_manager",
+        "auditor",
+        "agent"
       ]
     }
   ]
