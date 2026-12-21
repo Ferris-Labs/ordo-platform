@@ -140,6 +140,8 @@ To add a consumer: an identity block in `infra/docker/seaweedfs/start.sh`, its b
 
 The Noventis design system lives in `design-system/`: colours, type, spacing, 21 components as plain CSS, the Geist fonts, the Lucide icons and the logo family (OrdoPeople, OrdoProof, Noventis). Every screen of the family uses it, the login page of this repo included. A repo copies the folder of a released version; the rules are in `docs/design-system.md`, and `design-system/preview.html` shows everything on one page.
 
+The login page of the realm `ordo` is the first user: the theme `infra/docker/keycloak/themes/ordo` maps Keycloak's page to the tokens and shows the `ordo` logo; the compose file mounts `design-system/` into it, so nothing is copied. It follows the light or dark setting of the operating system.
+
 After a change to `design-system/tokens.json` run `python3 scripts/design_tokens.py`. Tested (`test/test_design_system.py`): the stylesheet matches the tokens, and every text and control colour reaches its contrast floor in both themes.
 
 ## Versioning

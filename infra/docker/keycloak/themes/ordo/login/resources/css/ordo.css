@@ -1,0 +1,68 @@
+/* Maps Keycloak's login page (PatternFly 5) to the design system's tokens. Colours follow the
+   operating system's light or dark setting, as Keycloak's own dark mode does. */
+:root {
+    --keycloak-logo-url: url('../ds/logos/ordo.svg');
+    --keycloak-logo-height: 44px;
+    --keycloak-logo-width: 180px;
+    --pf-v5-global--FontFamily--text: var(--font-sans);
+    --pf-v5-global--FontFamily--heading: var(--font-sans);
+    --pf-v5-global--FontFamily--monospace: var(--font-mono);
+    --pf-v5-global--primary-color--100: var(--primary-bg);
+    --pf-v5-global--primary-color--200: var(--primary-bg-hover);
+    --pf-v5-global--link--Color: var(--fg-link);
+    --pf-v5-global--link--Color--hover: var(--fg-link);
+    --pf-v5-global--active-color--100: var(--border-focus);
+    --pf-v5-global--Color--100: var(--fg-default);
+    --pf-v5-global--Color--200: var(--fg-muted);
+    --pf-v5-global--danger-color--100: var(--danger-fg);
+    --pf-v5-global--BorderRadius--sm: var(--radius-md);
+}
+.pf-v5-theme-dark { --keycloak-logo-url: url('../ds/logos/ordo-on-dark.svg'); }
+
+.login-pf body { background: var(--bg-canvas); color: var(--fg-default); font-family: var(--font-sans); }
+.pf-v5-c-login__header { padding-block: var(--space-6) var(--space-5); }
+.pf-v5-c-login__container { grid-template-columns: 26rem; }
+.pf-v5-c-login__main {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+.pf-v5-c-login__main-header { border-top: 0; }
+.pf-v5-c-login__main-footer-band { background: var(--bg-surface-muted); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.pf-v5-c-title { color: var(--fg-default); font-weight: 600; letter-spacing: -0.01em; }
+.pf-v5-c-form__label-text { color: var(--fg-default); font-weight: 500; }
+
+.pf-v5-c-form-control {
+    --pf-v5-c-form-control--BackgroundColor: var(--bg-surface);
+    --pf-v5-c-form-control--Color: var(--fg-default);
+    --pf-v5-c-form-control--before--BorderColor: var(--border-control);
+    --pf-v5-c-form-control--after--BorderBottomColor: var(--border-control);
+    --pf-v5-c-form-control--hover--after--BorderBottomColor: var(--primary-bg);
+    --pf-v5-c-form-control--focus--after--BorderBottomColor: var(--border-focus);
+    border-radius: var(--radius-md);
+}
+.pf-v5-c-form-control::before { border: 1px solid var(--border-control); border-radius: var(--radius-md); }
+.pf-v5-c-form-control::after { border: 0; }
+.pf-v5-c-form-control:focus-within { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+#kc-page-title { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+
+.pf-v5-c-button { border-radius: var(--radius-md); font-weight: 500; }
+.pf-v5-c-button::after { border-radius: var(--radius-md); }
+.pf-v5-c-button.pf-m-primary {
+    --pf-v5-c-button--m-primary--BackgroundColor: var(--primary-bg);
+    --pf-v5-c-button--m-primary--Color: var(--primary-fg);
+    --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--primary-bg-hover);
+    --pf-v5-c-button--m-primary--hover--Color: var(--primary-fg);
+    --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--primary-bg-hover);
+    --pf-v5-c-button--m-primary--focus--Color: var(--primary-fg);
+    --pf-v5-c-button--m-primary--active--BackgroundColor: var(--primary-bg-active);
+    --pf-v5-c-button--m-primary--active--Color: var(--primary-fg);
+}
+.pf-v5-c-button.pf-m-control {
+    --pf-v5-c-button--m-control--BackgroundColor: var(--bg-surface);
+    --pf-v5-c-button--m-control--Color: var(--fg-muted);
+}
+a, .pf-v5-c-button.pf-m-link { color: var(--fg-link); }
+:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.pf-v5-c-alert.pf-m-danger { --pf-v5-c-alert--BackgroundColor: var(--danger-bg); --pf-v5-c-alert__title--Color: var(--danger-fg); --pf-v5-c-alert__icon--Color: var(--danger-fg); --pf-v5-c-alert--BorderTopColor: var(--danger-fg); }

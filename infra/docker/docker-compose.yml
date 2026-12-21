@@ -61,6 +61,9 @@ services:
       - "127.0.0.1:${ORDO_KEYCLOAK_PORT}:8080"
     volumes:
       - keycloak-data:/opt/keycloak/data
+      # the login theme "ordo"; its tokens, fonts and logos come straight from design-system/
+      - ./keycloak/themes/ordo:/opt/keycloak/themes/ordo:ro
+      - ../../design-system:/opt/keycloak/themes/ordo/login/resources/ds:ro
     healthcheck:
       test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
       interval: 5s

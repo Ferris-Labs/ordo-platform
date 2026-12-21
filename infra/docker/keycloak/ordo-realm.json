@@ -1,6 +1,8 @@
 {
   "realm": "ordo",
   "displayName": "Ordo",
+  "displayNameHtml": "<div class=\"kc-logo-text\"><span>Ordo</span></div>",
+  "loginTheme": "ordo",
   "enabled": true,
   "sslRequired": "external",
   "registrationAllowed": false,
