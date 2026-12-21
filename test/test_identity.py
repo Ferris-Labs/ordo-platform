@@ -129,6 +129,17 @@ class Identity(unittest.TestCase):
         self.assertEqual(call(ADMIN + "/clients", token=token)[0], 403)
         self.assertIn(call(ADMIN + "/users?max=1", token=service_token("hrsh-sync")[1]["access_token"])[0], (401, 403))
 
+    def test_the_login_page_wears_the_design_system(self):
+        query = urllib.parse.urlencode({"client_id": "hrsh-workbench", "response_type": "code", "scope": "openid", "redirect_uri": REDIRECT,
+                                        "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM", "code_challenge_method": "S256"})
+        page = urllib.request.urlopen(REALM + "/protocol/openid-connect/auth?" + query, timeout=30).read().decode()
+        theme = re.search(r'href="([^"]+/login/ordo)/css/ordo\.css"', page)
+        self.assertTrue(theme, "the login page does not load the theme ordo")
+        self.assertIn("kc-logo-text", page)
+        origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlparse(REALM))
+        for file in ("ds/tokens.css", "ds/fonts/Geist-Variable.woff2", "ds/logos/ordo.svg", "ds/logos/ordo-on-dark.svg"):
+            self.assertEqual(urllib.request.urlopen(origin + theme.group(1) + "/" + file, timeout=30).status, 200, file)
+
     def test_a_person_logs_in_and_the_token_carries_principal_person_and_legal_entities(self):
         admin = service_token("hrsh-provision")[1]["access_token"]
         password = secrets.token_urlsafe(16)
