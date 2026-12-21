@@ -136,6 +136,12 @@ Tested (`test/test_object_store.py`): each consumer reads and writes its own buc
 
 To add a consumer: an identity block in `infra/docker/seaweedfs/start.sh`, its buckets in `seaweedfs-init` in the compose file, its secret in `.env.example` and `scripts/init-env.sh`, and a line in the test.
 
+## Design system
+
+The Noventis design system lives in `design-system/`: colours, type, spacing, 21 components as plain CSS, the Geist fonts, the Lucide icons and the logo family (OrdoPeople, OrdoProof, Noventis). Every screen of the family uses it, the login page of this repo included. A repo copies the folder of a released version; the rules are in `docs/design-system.md`, and `design-system/preview.html` shows everything on one page.
+
+After a change to `design-system/tokens.json` run `python3 scripts/design_tokens.py`. Tested (`test/test_design_system.py`): the stylesheet matches the tokens, and every text and control colour reaches its contrast floor in both themes.
+
 ## Versioning
 
 The same rules as in the other repos: `MAJOR.MINOR.PATCH` in `VERSION`, released as tag `v<VERSION>`. Patch is a fix, minor adds something, major changes or removes something a consumer relies on and is announced one minor version ahead. Each consumer states which platform version it is tested with.

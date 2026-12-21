@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noventis design system - preview</title>
+<link rel="icon" href="logos/noventis-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<style>.pv{max-width:1120px;margin:0 auto;padding:24px}.pv section{margin:0 0 40px}.pv-h{margin:0 0 12px;font:500 12px/16px var(--font-mono);color:var(--fg-subtle)}.pv-bar{display:flex;justify-content:flex-end;margin-bottom:24px}</style></head>
+<body><div class="pv">
+<div class="pv-bar"><div class="nv-toggle" role="group" aria-label="Theme" id="theme"><button aria-pressed="true" data-t="light">Light</button><button aria-pressed="false" data-t="dark">Dark</button></div></div>
+<section><h2 class="pv-h">Logo</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;gap:40px"><a class="nv-logo nv-logo--lg" href="#"><img class="nv-logo__light" src="logos/ordopeople.svg" alt="OrdoPeople"><img class="nv-logo__dark" src="logos/ordopeople-on-dark.svg" alt="OrdoPeople"></a><a class="nv-logo nv-logo--lg" href="#"><img class="nv-logo__light" src="logos/ordoproof.svg" alt="OrdoProof"><img class="nv-logo__dark" src="logos/ordoproof-on-dark.svg" alt="OrdoProof"></a><a class="nv-logo nv-logo--lg" href="#"><img class="nv-logo__light" src="logos/noventis.svg" alt="Noventis"><img class="nv-logo__dark" src="logos/noventis-on-dark.svg" alt="Noventis"></a></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;gap:40px;margin-top:24px"><a class="nv-logo" href="#"><img class="nv-logo__light" src="logos/ordo.svg" alt="Ordo"><img class="nv-logo__dark" src="logos/ordo-on-dark.svg" alt="Ordo"></a><a class="nv-logo" href="#"><img class="nv-logo__light" src="logos/noventis.svg" alt="Noventis"><img class="nv-logo__dark" src="logos/noventis-on-dark.svg" alt="Noventis"><span class="nv-logo__product">Streamhouse</span></a></div>
+</section>
+<section><h2 class="pv-h">Shell</h2>
+<div class="nv-shell" style="height:420px">
+<header class="nv-topbar"><a class="nv-logo" href="#"><img class="nv-logo__light" src="logos/noventis.svg" alt="Noventis"><img class="nv-logo__dark" src="logos/noventis-on-dark.svg" alt="Noventis"><span class="nv-logo__product">Streamhouse</span></a><div class="nv-topbar__end"><div class="nv-toggle" role="group" aria-label="Theme"><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button></div><button class="nv-btn nv-btn--ghost nv-btn--icon" aria-label="Notifications"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg></button><span class="nv-avatar" title="HR-002">HR</span></div></header>
+<div class="nv-shell__body">
+<nav class="nv-rail" aria-label="Main">
+<span class="nv-rail__group">Workbench</span>
+<a class="nv-rail__item" href="#" aria-current="page"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Notebooks</a>
+<a class="nv-rail__item" href="#"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5" /> <line x1="12" x2="20" y1="19" y2="19" /></svg>SQL editor</a>
+<a class="nv-rail__item" href="#"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></svg>Data<span class="nv-rail__count">42</span></a>
+<a class="nv-rail__item" href="#"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>Pipeline</a>
+<a class="nv-rail__item" href="#"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></svg>Agents<span class="nv-rail__count">1</span></a>
+<span class="nv-rail__group">Operate</span>
+<a class="nv-rail__item" href="#"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>Health</a>
+<a class="nv-rail__item" href="#"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></svg>Map</a>
+</nav>
+<main class="nv-main"><p class="nv-eyebrow">Notebooks</p><h1 style="margin:0;font:600 24px/32px var(--font-sans);letter-spacing:-.01em">Events and tickets</h1><p class="nv-muted" style="max-width:60ch">Each cell runs a real query over the loaded data. The notebooks count and group and show no names.</p></main>
+</div></div>
+</section>
+<section><h2 class="pv-h">Button</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<button class="nv-btn nv-btn--primary"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Save changes</button>
+<button class="nv-btn">Cancel</button>
+<button class="nv-btn nv-btn--ghost"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>Reload</button>
+<button class="nv-btn nv-btn--emphasis">Release for SAP</button>
+<button class="nv-btn nv-btn--danger"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></svg>Remove</button>
+<button class="nv-btn nv-btn--link">Open the rule</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px">
+<button class="nv-btn nv-btn--primary nv-btn--sm"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>Run</button>
+<button class="nv-btn nv-btn--sm">Copy</button>
+<button class="nv-btn nv-btn--icon" aria-label="Settings"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /></svg></button>
+<button class="nv-btn nv-btn--primary" disabled>Disabled</button>
+<a class="nv-btn nv-btn--primary nv-btn--lg" href="#">See the demo<svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+</div>
+</section>
+<section><h2 class="pv-h">Field</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px">
+<label class="nv-field"><span class="nv-field__label">Personnel number</span><input class="nv-input" value="100234"><span class="nv-field__help">Assigned on hire; cannot be changed.</span></label>
+<label class="nv-field"><span class="nv-field__label">Legal entity</span><select class="nv-select"><option>CO01</option><option>CO02</option></select></label>
+<label class="nv-field"><span class="nv-field__label">Valid from</span><input class="nv-input" aria-invalid="true" value="31.02.2026"><span class="nv-field__error">Enter a date that exists.</span></label>
+<label class="nv-field"><span class="nv-field__label">Cost centre</span><input class="nv-input" placeholder="For example 4100" ></label>
+<label class="nv-field" style="grid-column:1/-1"><span class="nv-field__label">Reason</span><textarea class="nv-textarea" placeholder="Why is this change needed?"></textarea></label>
+<label class="nv-check"><input type="checkbox" checked>Notify the HR business partner</label>
+</div>
+</section>
+<section><h2 class="pv-h">Toggle</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;gap:24px">
+<div class="nv-toggle" role="group" aria-label="View"><button aria-pressed="true">Business</button><button aria-pressed="false">Technical</button></div>
+<div class="nv-toggle" role="group" aria-label="Theme"><button aria-pressed="false">Light</button><button aria-pressed="true">Dark</button><button aria-pressed="false">System</button></div>
+</div>
+</section>
+<section><h2 class="pv-h">Table</h2>
+<div class="nv-table-wrap"><table class="nv-table">
+<thead><tr><th>Request</th><th>Type</th><th>Entity</th><th>Status</th><th class="nv-num">Changed columns</th><th>Actor</th></tr></thead>
+<tbody>
+<tr><td class="nv-mono">hrsh-answer-4711</td><td>Employment change</td><td><span class="nv-tag nv-tag--brand">CO01</span></td><td><span class="nv-tag nv-tag--success"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>Applied</span></td><td class="nv-num">2</td><td class="nv-mono">HR-002</td></tr>
+<tr aria-selected="true"><td class="nv-mono">hrsh-answer-4712</td><td>Person change</td><td><span class="nv-tag nv-tag--brand">CO01</span></td><td><span class="nv-tag nv-tag--danger"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></svg>Rejected</span></td><td class="nv-num">0</td><td class="nv-mono">MA-001</td></tr>
+<tr><td class="nv-mono">hrsh-answer-4713</td><td>Ticket triage</td><td><span class="nv-tag nv-tag--brand">CO01</span></td><td><span class="nv-tag nv-tag--warning"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>Waiting</span></td><td class="nv-num">-</td><td class="nv-mono">ticket-triage</td></tr>
+</tbody></table></div>
+</section>
+<section><h2 class="pv-h">Tag</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<span class="nv-tag">Draft</span>
+<span class="nv-tag nv-tag--brand">CO01</span>
+<span class="nv-tag nv-tag--success"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>Applied</span>
+<span class="nv-tag nv-tag--warning"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>Waiting</span>
+<span class="nv-tag nv-tag--danger"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></svg>Rejected</span>
+<span class="nv-tag nv-tag--info"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg>In review</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px">
+<span class="nv-tag" data-component="platform"><span class="nv-dot"></span>Platform</span>
+<span class="nv-tag" data-component="docstudio"><span class="nv-dot"></span>OrdoPeople</span>
+<span class="nv-tag" data-component="streamhouse"><span class="nv-dot"></span>Streamhouse</span>
+<span class="nv-tag" data-component="iks"><span class="nv-dot"></span>OrdoProof</span>
+</div>
+</section>
+<section><h2 class="pv-h">StatTile</h2>
+<div class="nv-grid" style="--grid-min:180px">
+<div class="nv-card nv-stat"><span class="nv-stat__label">Employments</span><span class="nv-stat__value">115</span><span class="nv-stat__note">Legal entity CO01</span></div>
+<div class="nv-card nv-stat"><span class="nv-stat__label">Open tickets</span><span class="nv-stat__value">24</span><span class="nv-stat__note">6 older than 5 days</span></div>
+<div class="nv-card nv-stat"><span class="nv-stat__label">Triage runs today</span><span class="nv-stat__value">22</span><span class="nv-stat__note">All with a note</span></div>
+<div class="nv-card nv-stat"><span class="nv-stat__label">Jobs running</span><span class="nv-stat__value">8 / 8</span><span class="nv-stat__note">No restarts</span></div>
+</div>
+</section>
+<section><h2 class="pv-h">ConfidenceBadge</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<span class="nv-conf nv-conf--high"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>High 96%</span>
+<span class="nv-conf nv-conf--medium"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg>Medium 71%</span>
+<span class="nv-conf nv-conf--low"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></svg>Low 38%</span>
+<span class="nv-conf nv-conf--manual"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg>Entered by hand</span>
+</div>
+</section>
+<section><h2 class="pv-h">Meter</h2>
+<div style="display:grid;gap:16px;max-width:420px">
+<div class="nv-meter"><div class="nv-meter__head"><span>Lake tiering</span><span class="nv-mono">400 of 400 rows</span></div><div class="nv-meter__track" role="meter" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Lake tiering"><div class="nv-meter__fill" style="width:100%"></div></div></div>
+<div class="nv-meter"><div class="nv-meter__head"><span>Documents reviewed</span><span class="nv-mono">62%</span></div><div class="nv-meter__track" role="meter" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Documents reviewed"><div class="nv-meter__fill" style="width:62%"></div></div></div>
+</div>
+</section>
+<section><h2 class="pv-h">Card</h2>
+<div class="nv-grid" style="--grid-min:280px">
+<section class="nv-card"><header class="nv-card__header"><h3 class="nv-card__title">Ticket triage</h3><span class="nv-tag nv-tag--success"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>Running</span></header><div class="nv-card__body">Reads new HR tickets, proposes a process and a priority, and writes a note for the reviewer.</div><footer class="nv-card__footer"><button class="nv-btn nv-btn--sm">Open results</button><button class="nv-btn nv-btn--primary nv-btn--sm">Run now</button></footer></section>
+<section class="nv-card nv-card--inverse"><div class="nv-card__body"><p class="nv-eyebrow" style="color:var(--petrol-300)">Streamhouse</p>One current state of HR data, shared by every screen and every agent.</div></section>
+</div>
+</section>
+<section><h2 class="pv-h">Callout</h2>
+<div style="display:grid;gap:12px;max-width:640px">
+<div class="nv-callout nv-callout--info"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><div><p class="nv-callout__title">Decided by legal entity</p><p>Every HR business partner of CO01 can read and change these documents.</p></div></div>
+<div class="nv-callout nv-callout--warning"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg><div><p class="nv-callout__title">Operators only</p><p>The SQL editor reads every table and is not checked by the access policy.</p></div></div>
+<div class="nv-callout nv-callout--danger"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></svg><div><p class="nv-callout__title">Request rejected</p><p>The record is not known. Check the personnel number and send the request again.</p></div></div>
+</div>
+</section>
+<section><h2 class="pv-h">Modal</h2>
+<div style="display:flex;gap:24px;align-items:flex-start">
+<dialog class="nv-modal" open style="position:static;margin:0"><header class="nv-modal__header"><h2 class="nv-modal__title">Remove this request?</h2><button class="nv-btn nv-btn--ghost nv-btn--icon" aria-label="Close"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></header><div class="nv-modal__body">The request <span class="nv-mono">hrsh-answer-4712</span> and its answer are removed. This cannot be undone.</div><footer class="nv-modal__footer"><button class="nv-btn">Keep it</button><button class="nv-btn nv-btn--danger">Remove</button></footer></dialog>
+</div>
+</section>
+<section><h2 class="pv-h">Toast</h2>
+<div class="nv-toast" role="status"><svg class="nv-icon nv-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg><div class="nv-toast__text"><div class="nv-toast__title">Change applied</div><div class="nv-toast__note">Employment CTR-100234, 2 columns</div></div><button class="nv-btn nv-btn--ghost nv-btn--sm">Undo</button></div>
+</section>
+<section><h2 class="pv-h">Tabs</h2>
+<div class="nv-tabs" role="tablist"><button role="tab" aria-selected="true">Result</button><button role="tab" aria-selected="false">Plan</button><button role="tab" aria-selected="false">Schema</button><button role="tab" aria-selected="false">History</button></div>
+</section>
+<section><h2 class="pv-h">Stepper</h2>
+<ol class="nv-steps">
+<li data-state="done"><span class="nv-steps__mark"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>Upload</li>
+<li data-state="done"><span class="nv-steps__mark"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>Extract</li>
+<li aria-current="step"><span class="nv-steps__mark">3</span>Review</li>
+<li><span class="nv-steps__mark">4</span>Validate</li>
+<li><span class="nv-steps__mark">5</span>Release</li>
+</ol>
+</section>
+<section><h2 class="pv-h">CodeBlock</h2>
+<pre class="nv-code"><span class="nv-code__muted">-- Tickets per process, last 30 days</span>
+<span class="nv-code__key">SELECT</span> process_key, <span class="nv-code__key">COUNT</span>(*) <span class="nv-code__key">AS</span> tickets
+<span class="nv-code__key">FROM</span> noventis.hr_business_event
+<span class="nv-code__key">WHERE</span> event_type <span class="nv-code__key">LIKE</span> 'hr.ticket.%'
+<span class="nv-code__key">GROUP BY</span> process_key;</pre>
+<p style="margin:16px 0 0">The answer names the request in <code class="nv-inline">causation_id</code>.</p>
+</section>
+<section><h2 class="pv-h">Diagram</h2>
+<figure class="nv-diagram"><div class="nv-diagram__canvas">
+<span class="nv-node" data-component="docstudio"><span class="nv-dot"></span>OrdoPeople</span><svg class="nv-icon nv-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+<span class="nv-node" data-component="streamhouse"><span class="nv-dot"></span>Streamhouse</span><svg class="nv-icon nv-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+<span class="nv-node" data-component="streamhouse"><span class="nv-dot"></span>Ticket triage</span><svg class="nv-icon nv-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+<span class="nv-node" data-component="iks"><span class="nv-dot"></span>OrdoProof</span>
+</div><figcaption>
+<span class="nv-legend" data-component="platform"><span class="nv-dot"></span>Platform</span>
+<span class="nv-legend" data-component="docstudio"><span class="nv-dot"></span>OrdoPeople</span>
+<span class="nv-legend" data-component="streamhouse"><span class="nv-dot"></span>Streamhouse</span>
+<span class="nv-legend" data-component="iks"><span class="nv-dot"></span>OrdoProof</span>
+</figcaption></figure>
+</section>
+<section><h2 class="pv-h">Hero</h2>
+<section class="nv-hero" style="padding:48px 32px">
+<p class="nv-eyebrow">Noventis demo</p>
+<h1 class="nv-hero__title">HR that runs on rules you can check</h1>
+<p class="nv-lead">One current state of HR data, agents that explain what they did, and controls that are proven, shown on a model company.</p>
+<div class="nv-actions"><a class="nv-btn nv-btn--primary nv-btn--lg" href="#">See the demo<svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a><a class="nv-btn nv-btn--lg" href="#">Read the architecture</a></div>
+</section>
+</section>
+<section><h2 class="pv-h">Avatar</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><span class="nv-avatar" title="HR-002">HR</span><span class="nv-avatar" title="MA-001">MA</span><span class="nv-avatar nv-avatar--sm" title="ticket-triage"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></svg></span><span class="nv-avatar" title="Agent"><svg class="nv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></svg></span></div>
+</section>
+<section><h2 class="pv-h">Skeleton</h2>
+<div class="nv-card" style="max-width:420px"><div class="nv-card__body" style="display:grid;gap:12px" aria-busy="true" aria-label="Loading"><span class="nv-skeleton" style="width:40%"></span><span class="nv-skeleton"></span><span class="nv-skeleton" style="width:80%"></span></div></div>
+</section>
+</div>
+<script>document.getElementById("theme").addEventListener("click",function(e){var t=e.target.dataset.t;if(!t)return;document.documentElement.dataset.theme=t;this.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===e.target)})})</script>
+</body></html>
