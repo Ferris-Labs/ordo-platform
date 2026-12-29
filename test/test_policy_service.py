@@ -26,7 +26,7 @@ class PolicyService(unittest.TestCase):
     def test_a_token_of_the_realm_verifies_once_per_audience(self):
         token = service_token("hrsh-sync")[1]["access_token"]
         verified = ask("ordo/token/claims", token=token)
-        self.assertEqual(set(verified), {"hrsh-mcp", "docstudio-api"})
+        self.assertEqual(set(verified), {"hrsh-mcp", "docstudio-api", "iks-api"})
         self.assertEqual(verified["hrsh-mcp"]["principal"], "service:hrsh-sync")
         head, payload, signature = token.split(".")
         for bad in (None, "nonsense", f"{head}.{payload}.", f"{head}.{payload}.{signature[:-8]}AAAAAAAA"):
@@ -42,7 +42,7 @@ class PolicyService(unittest.TestCase):
 
     def test_storage_a_component_writes_its_own_prefix_only_and_the_service_only_reads(self):
         put = lambda who, key: aws(who, "s3api", "put-object", "--bucket", "ordo-policy", "--key", key)[0]  # noqa: E731
-        for who, other in (("hrsh", "docstudio"), ("docstudio", "hrsh")):
+        for who, other in (("hrsh", "docstudio"), ("docstudio", "hrsh"), ("iks", "hrsh")):
             self.assertEqual(put(who, f"{who}/ordo-test.txt"), 0)
             self.assertEqual(aws("opa", "s3api", "head-object", "--bucket", "ordo-policy", "--key", f"{who}/ordo-test.txt")[0], 0)
             self.assertNotEqual(put(who, f"{other}/ordo-test.txt"), 0, f"{who} writes the prefix of {other}")

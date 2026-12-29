@@ -99,6 +99,17 @@
             "id.token.claim": "false",
             "introspection.token.claim": "true"
           }
+        },
+        {
+          "name": "audience iks-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "iks-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
         }
       ]
     }
@@ -185,6 +196,20 @@
       "optionalClientScopes": [],
       "clientId": "hrsh-mcp",
       "name": "Streamhouse MCP endpoint (audience)",
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false
+    },
+    {
+      "protocol": "openid-connect",
+      "enabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [],
+      "optionalClientScopes": [],
+      "clientId": "iks-api",
+      "name": "OrdoProof API (audience)",
       "publicClient": false,
       "bearerOnly": true,
       "standardFlowEnabled": false,

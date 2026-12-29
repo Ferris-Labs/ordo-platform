@@ -31,7 +31,7 @@ The services that every Ordo component shares: object storage and identity today
 |---|---|---|---|
 | `hr-streamhouse` | The HR Streamhouse: Apache Fluss, Flink and a Paimon lake, with HR master data, events and agents | Object storage: bucket `hrsh-fluss`, identity `hrsh`, and the role that issues temporary credentials to its Flink jobs. Identity: the clients `hrsh-workbench`, `hrsh-mcp`, `hrsh-sync`, `hrsh-agent-ticket-triage`, `hrsh-provision`. Later access decisions. | Nothing |
 | DocStudio (product OrdoPeople) | The one user interface: documents, cases, review, chat | Object storage: buckets `hr-documents`, `hr-reports`, `hr-interviews`, `hr-email-inbox`, `hr-email-archive`, identity `docstudio`. Identity: the clients `docstudio-frontend`, `docstudio-api`, `docstudio-sync`. Later access decisions. | Nothing |
-| `lean-hr-iks` (product OrdoProof) | Formal HR rules and controls | Later login and access decisions | Nothing |
+| `lean-hr-iks` (product OrdoProof) | Formal HR rules and controls | Object storage: identity `iks`, which only publishes its rules to `ordo-policy/iks/`. Identity: the client `iks-api`. Access decisions with its bundle `iks`. Later login. | Nothing |
 | `hr-semantic-model` | The shared HR model (OWL and SHACL): Noventis as the default blueprint, clients as deltas | Nothing | Nothing. The HR data roles in the realm follow the HR roles the access rules use. |
 | Noventis data and documents | The synthetic model company all components are populated with. Not a repo and not in this one. | Nothing | Nothing. This repo holds no HR data at all. |
 
@@ -59,7 +59,7 @@ Decided on 2026-12-19, running here since 0.3.0.
 The full text is in `hr-streamhouse`, `docs/integration/docstudio.md`, section 8a.
 
 Limits today:
-- `lean-hr-iks` has no storage identity yet, so nothing can publish to `iks/`. It gets one when it has rules.
+- `lean-hr-iks` has no login client yet. Its endpoint `iks-api` is reached with the token of a person logged in through DocStudio.
 - A bundle that is not published yet shows as "Bundle load failed: Not Found" in the log of `ordo-opa` at every poll. That is expected.
 - Bundles are not signed. The storage identity is what keeps a component out of another's rules.
 - OPA's own API has no login. It is reachable on the platform network and on 127.0.0.1 only.
@@ -95,7 +95,7 @@ The realm is code: `infra/docker/keycloak/ordo-realm.json`. The container `ordo-
 | `docstudio-sync`, `hrsh-sync` | The two replication services | As themselves, with a secret |
 | `hrsh-agent-ticket-triage` | The triage agent (one client per agent) | As itself, with a secret |
 | `hrsh-provision` | The Streamhouse step that loads the users of its model company | As itself, with a secret. May manage users and read the realm's roles, nothing else. |
-| `docstudio-api`, `hrsh-mcp` | Nobody: they are the audiences of tokens | - |
+| `docstudio-api`, `hrsh-mcp`, `iks-api` | Nobody: they are the audiences of tokens | - |
 
 What every access token carries (client scope `ordo`):
 
@@ -104,7 +104,7 @@ What every access token carries (client scope `ordo`):
 | `principal` | For a person the principal id (user attribute `principal_id`). For a service `service:<client>`, for an agent `agent:<name>`. |
 | `person_key` | The person the user is, where the user is a person |
 | `legal_entities` | List of legal entity keys the user works for; `*` alone means all |
-| `aud` | `hrsh-mcp` and `docstudio-api` |
+| `aud` | `hrsh-mcp`, `docstudio-api` and `iks-api` |
 | `iss` | `http://localhost:29080/realms/ordo` (`ORDO_KEYCLOAK_URL` plus `/realms/ordo`), also when a container asked at `http://ordo-keycloak:8080` |
 
 A consumer checks a token with the keys at `http://ordo-keycloak:8080/realms/ordo/protocol/openid-connect/certs` and compares `iss` and `aud`.
@@ -131,6 +131,7 @@ Stop with `docker compose down`. Add `-v` only to delete all stored objects of a
 |---|---|---|---|
 | HR Streamhouse | `hrsh` | `hrsh-fluss` | Role `hrsh`, only for the identity `hrsh`, limited to its bucket |
 | DocStudio | `docstudio` | `hr-documents`, `hr-reports`, `hr-interviews`, `hr-email-inbox`, `hr-email-archive` | none |
+| OrdoProof | `iks` | none: it only writes its prefix `iks/` in `ordo-policy` | none |
 
 Tested (`test/test_object_store.py`): each consumer reads and writes its own buckets, is refused on every other bucket, cannot create buckets, and only `hrsh` can take the role `hrsh`.
 

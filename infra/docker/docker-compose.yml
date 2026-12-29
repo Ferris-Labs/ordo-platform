@@ -12,6 +12,7 @@ services:
     environment:
       S3_SECRET_HRSH: ${S3_SECRET_HRSH}
       S3_SECRET_DOCSTUDIO: ${S3_SECRET_DOCSTUDIO}
+      S3_SECRET_IKS: ${S3_SECRET_IKS}
       S3_SECRET_OPA: ${S3_SECRET_OPA}
       S3_STS_SIGNING_KEY: ${S3_STS_SIGNING_KEY}
     entrypoint: ["/etc/ordo/start.sh"]
