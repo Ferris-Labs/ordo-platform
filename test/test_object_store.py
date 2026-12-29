@@ -8,7 +8,8 @@ import subprocess
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BUCKETS = {"hrsh": ["hrsh-fluss"], "docstudio": ["hr-documents", "hr-reports", "hr-interviews", "hr-email-inbox", "hr-email-archive"]}
+BUCKETS = {"hrsh": ["hrsh-fluss"], "docstudio": ["hr-documents", "hr-reports", "hr-interviews", "hr-email-inbox", "hr-email-archive"],
+           "iks": []}  # iks owns no bucket: it only publishes to its prefix in ordo-policy (test_policy_service.py)
 
 
 def env_file():

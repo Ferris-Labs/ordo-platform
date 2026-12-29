@@ -104,7 +104,7 @@ class Identity(unittest.TestCase):
             token = claims(answer["access_token"])
             self.assertEqual(token["principal"], principal)
             self.assertEqual(token["iss"], REALM)
-            self.assertLessEqual({"hrsh-mcp", "docstudio-api"}, set(token["aud"]))
+            self.assertLessEqual({"hrsh-mcp", "docstudio-api", "iks-api"}, set(token["aud"]))
             self.assertFalse([r for r in token.get("realm_access", {}).get("roles", []) if r.startswith("hrdata-")], "a service holds no HR data role")
 
     def test_a_wrong_secret_gets_no_token(self):
@@ -153,7 +153,7 @@ class Identity(unittest.TestCase):
             self.assertEqual(status, 200, answer)
             token = claims(answer["access_token"])
             self.assertEqual((token["principal"], token["person_key"], token["legal_entities"]), ("T-1", "pn:T-1", ["LE-A", "LE-B"]))
-            self.assertLessEqual({"hrsh-mcp", "docstudio-api"}, set(token["aud"]))
+            self.assertLessEqual({"hrsh-mcp", "docstudio-api", "iks-api"}, set(token["aud"]))
             self.assertNotIn("hrdata-employee", token.get("realm_access", {}).get("roles", []))
             # roles: the token of a client carries only the roles mapped to that client
             given = [call(f"{ADMIN}/roles/{name}", token=admin)[1] for name in ("hrdata-employee", "hrdata-payroll", "hr_manager")]
